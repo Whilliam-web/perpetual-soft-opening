@@ -10381,11 +10381,16 @@ const sun=new T.DirectionalLight('#ffd1a7',1.89);sun.position.set(-64,68,53);sun
 scene.add(new T.HemisphereLight('#ccdfff','#b695ae',1.46))
 function ground(){
  streetFabric()
+ // Top faces meet edge to edge at y=0. Preserve the pitch and the inner edges
+ // of the end boards. Centre the nails on the remaining visible timber.
+ const northEdge=-5.5+54/2, southEdge=42.25-18.5/2
+ const boardDepth=.299,firstEnd=21.48+boardDepth/2,capStart=32.981-.096/2
+ const boardZ=j=>j===0?(northEdge+firstEnd)/2:21.48+j*.305
  // Timber backing closes the centre seam and the gaps between planks.
  box(land,0,-.192,27.17,9.816,.056,11.68,'#422c26')
  for(let s of [-1,1]){
  for(let j=0;j<40;j++)box(land,s*(5.35+j*.74),-.34,21.49,.725,.69,.35,'#79695e')
- for(let j=0;j<38;j++)box(land,s*2.46,-.09,21.48+j*.305,4.908,.18,.299,['#a86841','#c98856','#b87547','#a26b4d'][j%4])
+ for(let j=0;j<38;j++)box(land,s*2.46,-.09,boardZ(j),4.908,.18,j===0?firstEnd-northEdge:boardDepth,['#a86841','#c98856','#b87547','#a26b4d'][j%4])
  }
  function rail(x,z,dx,dz,n){
  for(let i=0;i<=n;i++){
@@ -10396,12 +10401,12 @@ function ground(){
  }
  rail(-33.8,21.31,13.8,0,7);rail(-10.6,21.31,5.61,0,4);rail(4.99,21.31,28.81,0,17)
  for(let i=0;i<38;i++){
- const z=21.48+i*.305
+ const z=boardZ(i)
  for(let x of [-4.6,-2.1,-.19,.19,2.1,4.6])cyl(land,x,.001,z,.025,.021,.011,'#59392b',7)
  if(i%3!==0)for(let x of [-1.22,1.23])box(land,x,.003,z+.065,1.33+Math.cos(i)*.61,.003,.007,'#915830')
  }
  for(let s of [-1,1]){rail(4.94*s,21.31,0,11.64,8);rail(s*33.8,-6,0,-24.69,10)}
- for(let s of [-1,1])box(land,s*2.46,-.092,32.981,4.915,.184,.096,"#b88659")
+ for(let s of [-1,1])box(land,s*2.46,-.092,(capStart+southEdge)/2,4.915,.184,southEdge-capStart,"#b88659")
  for(let i=-22;i<=22;i++)box(land,i*1.53,.62,-30.65,1.5,1.26,.42,'#726371')
 }
 function district(){
